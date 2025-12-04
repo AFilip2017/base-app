@@ -33,3 +33,7 @@ taskiq worker core:broker --workers 1 --no-configure-logging --fs-discover --tas
 faststream run fs_subs.app:app
 faststream docs serve fs_subs.app:app --port 8081
 ```
+
+```shell
+python -c 'import secrets; print(secrets.token_hex())'
+```
