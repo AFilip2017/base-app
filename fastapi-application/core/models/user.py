@@ -11,7 +11,6 @@ if TYPE_CHECKING:
 
 
 class User(Base, IntIdPkMixin, SQLAlchemyBaseUserTable[UserIdType]):
-    pass
 
     @classmethod
     def get_db(cls, session: "AsyncSession"):
