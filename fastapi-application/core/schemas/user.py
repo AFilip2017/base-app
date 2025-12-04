@@ -1,33 +1,15 @@
-from datetime import datetime
-from typing import Literal
+from fastapi_users import schemas
 
-from pydantic import BaseModel
-from pydantic import ConfigDict
+from core.types.user_id import UserIdType
 
 
-class UserBase(BaseModel):
-    username: str
-
-
-class UserCreate(UserBase):
+class UserRead(schemas.BaseUser[UserIdType]):
     pass
 
 
-class UserRead(UserBase):
-    model_config = ConfigDict(
-        from_attributes=True,
-    )
-
-    id: int
-    # created_at: datetime
+class UserCreate(schemas.BaseUserCreate):
+    pass
 
 
-class UserStatsRequest(BaseModel):
-    user_id: int
-    stat_type: Literal["addresses", "spam-and-eggs"]
-
-
-class UserStatsResponse(BaseModel):
-    user_id: int
-    stat_type: Literal["addresses", "spam-and-eggs"]
-    addresses: int = 0
+class UserUpdate(schemas.BaseUserUpdate):
+    pass
