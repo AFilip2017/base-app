@@ -12,14 +12,18 @@ from core.models import db_helper, Base
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    #startup
+    # startup
     async with db_helper.engine.begin() as connection:
         await connection.run_sync(Base.metadata.create_all)
     yield
-    #shutdown
+    # shutdown
     await db_helper.dispose()
+
+
 main_app = FastAPI(default_response_class=ORJSONResponse, lifespan=lifespan)
-main_app.include_router(api_router, prefix=settings.api.prefix, )
+main_app.include_router(api_router)
 
 if __name__ == "__main__":
-    uvicorn.run("main:main_app", host=settings.run.host, port=settings.run.port, reload=True)
+    uvicorn.run(
+        "main:main_app", host=settings.run.host, port=settings.run.port, reload=True
+    )

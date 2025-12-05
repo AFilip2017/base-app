@@ -6,7 +6,7 @@ from api.dependencies.authentication.backend import authentication_backend
 from core.config import settings
 
 router = APIRouter(
-    prefix=settings.api.v1.prefix,
+    prefix=settings.api.v1.auth,
     tags=["Auth"],
 )
 
