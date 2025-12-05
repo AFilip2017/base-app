@@ -7,9 +7,11 @@ class RunConfig(BaseModel):
     host: str = "0.0.0.0"
     port: int = 8000
 
+
 class ApiV1Prefix(BaseModel):
     prefix: str = "/v1"
-    users: str = "/users"
+    auth: str = "/auth"
+
 
 class ApiPrefix(BaseModel):
     prefix: str = "/api"
@@ -31,10 +33,12 @@ class DatabaseConfig(BaseModel):
         "pk": "pk_%(table_name)s",
     }
 
+
 class AccessToken(BaseModel):
     lifetime_seconds: int = 3600
     reset_password_token_secret: str
     verification_token_secret: str
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -50,5 +54,3 @@ class Settings(BaseSettings):
 
 
 settings = Settings()
-
-
