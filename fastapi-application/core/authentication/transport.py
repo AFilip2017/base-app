@@ -1,3 +1,8 @@
 from fastapi_users.authentication import BearerTransport
-#TODO: update url
-bearer_transport = BearerTransport(tokenUrl="auth/jwt/login")
+
+from core.config import settings
+
+# TODO: update url
+bearer_transport = BearerTransport(
+    tokenUrl=settings.api.bearer_token_url,
+)
