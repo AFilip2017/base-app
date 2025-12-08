@@ -13,8 +13,8 @@ from core.models import db_helper, Base
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # startup
-    async with db_helper.engine.begin() as connection:
-        await connection.run_sync(Base.metadata.create_all)
+    # async with db_helper.engine.begin() as connection:
+    #     await connection.run_sync(Base.metadata.create_all)
     yield
     # shutdown
     await db_helper.dispose()
