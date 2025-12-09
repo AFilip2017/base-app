@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 
 import uvicorn
@@ -7,7 +8,13 @@ from fastapi.responses import ORJSONResponse
 from core.config import settings
 
 from api import router as api_router
+from api.webhooks import webhooks_router
 from core.models import db_helper, Base
+
+logging.basicConfig(
+    level=settings.logging.log_level_value,
+    format=settings.logging.log_format,
+)
 
 
 @asynccontextmanager
@@ -23,6 +30,7 @@ async def lifespan(app: FastAPI):
 main_app = FastAPI(
     default_response_class=ORJSONResponse,
     lifespan=lifespan,
+    webhooks=webhooks_router,
 )
 
 

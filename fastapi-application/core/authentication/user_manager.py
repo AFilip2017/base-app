@@ -6,6 +6,7 @@ from fastapi_users import BaseUserManager, IntegerIDMixin
 from core.models import User
 from core.config import settings
 from core.types.user_id import UserIdType
+from utils.webhooks.user import send_new_user_notification
 
 if TYPE_CHECKING:
     from fastapi import Request
@@ -22,6 +23,10 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, UserIdType]):
             "User %r has registered.",
             user.id,
         )
+        try:
+            await send_new_user_notification(user)
+        except Exception as exc:
+            log.error("Failed to send user webhook: %r", exc)
 
     async def on_after_forgot_password(
         self,
