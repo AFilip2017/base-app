@@ -37,3 +37,21 @@ faststream docs serve fs_subs.app:app --port 8081
 ```shell
 python -c 'import secrets; print(secrets.token_hex())'
 ```
+
+
+Run with usage of env params:
+
+```shell
+chmod +x ./run
+./run
+
+# or
+
+python run_main.py
+```
+
+or
+
+```shell
+gunicorn main:main_app --workers 4 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+```
